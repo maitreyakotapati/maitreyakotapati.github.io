@@ -32,7 +32,8 @@ button[aria-pressed=true],.go{background:var(--grad);color:#1d0a10;border-color:
 .logo b{background:var(--grad);color:#1d0a10;border-radius:9px;width:38px;height:38px;display:grid;place-items:center;font-weight:800}
 #home{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);gap:48px 56px;align-items:center;padding:clamp(36px,6vw,84px) var(--g) clamp(56px,7vw,96px);background:radial-gradient(620px 460px at 82% 30%,#ff5c9338,transparent),radial-gradient(560px 460px at 8% 95%,#ff936124,transparent),linear-gradient(#ffffff09 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,#ffffff09 1px,transparent 1px) 0 0/56px 56px}
 #home h1{font-size:clamp(46px,6.6vw,84px);line-height:1;padding-bottom:.08em}
-.type{font-size:clamp(20px,2.2vw,27px);font-weight:600;min-height:1.6em;margin:14px 0 12px;color:var(--a)}.type::after{content:"";display:inline-block;width:3px;height:1em;background:var(--b);margin-left:4px;vertical-align:-.12em;animation:bl 1s steps(2) infinite}@keyframes bl{50%{opacity:0}}
+.belief{margin:20px 0 20px}.belief p{color:var(--soft);font-weight:600}.belief ol{list-style:none;margin:4px 0 0;padding:0;font-weight:800;font-size:clamp(23px,2.5vw,32px);line-height:1.25;letter-spacing:-.02em}
+.belief li{animation:lit 7.5s infinite}.belief li:nth-child(2){animation-delay:2.5s}.belief li:nth-child(3){animation-delay:5s}@keyframes lit{0%,30%{color:#ff9b7d}38%,100%{color:var(--ink)}}
 #home .lead{font-size:19px;color:#d3cddb;margin-bottom:26px;max-width:44ch}
 .win{background:var(--card);border:1px solid #453c54;border-radius:16px;box-shadow:0 30px 80px #000a;overflow:hidden}
 .wt{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:14px;color:var(--soft);background:var(--up)}.wt i{width:11px;height:11px;border-radius:50%;background:#5b5169}.wt i:first-child{background:var(--b)}.wt i:nth-child(2){background:var(--a)}.wt span{margin-left:8px}
@@ -49,11 +50,11 @@ button[aria-pressed=true],.go{background:var(--grad);color:#1d0a10;border-color:
 @media(max-width:960px){#home{grid-template-columns:minmax(0,1fr)}.stage{max-width:600px;margin-top:12px}.dash{--ry:0deg;--rx:0deg}}
 @media(max-width:560px){.nav div a{font-size:14px}.stage{column-gap:10px}.fl{padding:10px 12px;font-size:14px;margin-left:-16px}.fl+.fl{margin-left:4px}.cs{margin-top:20px;gap:12px}.dash{grid-column:2/13;margin-top:-54px}}
 </style>
-<nav class="nav" aria-label="Main"><a class="logo" href="#home" aria-label="Maitreya Kotapati, top"><b>MK</b></a><div><a href="#impact">Impact</a><a href="#lab">Demo</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
+<nav class="nav" aria-label="Main"><a class="logo" href="#home" aria-label="Maitreya Kotapati, top"><b>MK</b></a><div><a href="#impact">Impact</a><a href="#products">Products</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div></nav>
 <header id="home">
-<div><h1><span class="gt">Maitreya Kotapati</span></h1><p class="type" id="type" aria-label="Data engineer turned MBA">Data engineer turned MBA</p>
-<p class="lead">I find where a business is losing customers or money, and use data to help fix it. Now at IIM Shillong, looking for product and analytics roles.</p>
-<div class="row"><a class="btn go" href="#impact">See my impact</a><button class="cvb">Résumé</button><a class="btn" href="#lab">Try the demo</a><a class="btn" href="https://linkedin.com/in/maitreyakotapati">LinkedIn</a></div></div>
+<div><h1><span class="gt">Maitreya Kotapati</span></h1><div class="belief"><p>What I believe in</p><ol><li>Find the right problem.</li><li>Build the right solution.</li><li>Deliver it to the right people.</li></ol></div>
+<p class="lead">Data engineer turned MBA candidate at IIM Shillong, looking for product and analytics roles.</p>
+<div class="row"><a class="btn go" href="#impact">See my impact</a><button class="cvb">Résumé</button><a class="btn" href="#products">Products</a><a class="btn" href="https://linkedin.com/in/maitreyakotapati">LinkedIn</a></div></div>
 <div class="stage" id="stage">
 <img class="ph pt" src="img/casual.jpg" width="660" height="880" alt="Maitreya smiling, in a cream shirt beside tall green plants">
 <div class="cs"><div class="fl"><b class="gt">60%</b>fewer complaints</div><div class="fl"><b class="gt">23%</b>better forecasts</div></div>
@@ -92,31 +93,50 @@ button[aria-pressed=true],.go{background:var(--grad);color:#1d0a10;border-color:
 </div></section>
 
 <style>
-#lab{background:linear-gradient(120deg,#ff9361,#ff5c93);color:#1d0a10}#lab>p{color:#1d0a10!important}
-#lab .win{color:var(--ink);margin-top:32px;border-color:#0c0a10}
-.app{display:grid;grid-template-columns:230px minmax(0,1fr)}
-.tabs{background:#110e16;border-right:1px solid var(--line);padding:16px 12px;display:grid;gap:6px;align-content:start}
-.tabs button{background:none;border-color:transparent;text-align:left;width:100%;color:var(--soft)}.tabs button[aria-selected=true]{background:#3a2b3c;color:var(--ink);border-color:var(--b)}
-.pane{padding:clamp(16px,2.6vw,30px);min-height:600px}.pane[hidden]{display:none}.how{color:var(--soft);margin:5px 0 18px}
-.pane .row+.row{margin-top:8px}.say{margin-top:16px;min-height:3em;font-weight:600}.pane small{display:block;font-size:14px;color:var(--soft);margin-top:10px}
-.lab{width:72px;font-weight:600}
-.bar{margin-top:13px}.bar div:first-child{display:flex;justify-content:space-between;gap:12px}.trk{height:24px;background:#2a2535;border-radius:6px;overflow:hidden;margin-top:3px}.trk i{display:block;height:100%;background:#8f84a3;border-radius:6px;transition:width .5s}.bar.bad .trk i{background:var(--grad)}.bar.bad .loss{color:#ff9d8a;font-weight:600}#fix{margin-top:10px}
-#wts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;margin-top:10px}#wts[hidden]{display:none}#upl{margin:18px 0}@media(max-width:1000px){#wts{grid-template-columns:minmax(0,1fr)}}
-.sl{display:grid;grid-template-columns:118px minmax(0,1fr) 24px;gap:12px;align-items:center;min-height:44px;font-weight:600}input[type=range]{width:100%;height:44px;margin:0;accent-color:#ff7f78;cursor:pointer}
-#list{position:relative;height:324px;margin-top:12px}.cu{position:absolute;left:0;right:0;height:48px;border-radius:10px;padding:0 14px;display:grid;grid-template-columns:64px minmax(0,1fr) 58px;gap:12px;align-items:center;background:#2a2535;transition:transform .5s ease,background .3s}.cu.in{background:var(--grad);color:#1d0a10}.cu b:last-child{text-align:right}.cu .mini{font-size:14px;line-height:1.2}
-#cloud{position:relative;height:330px;margin-top:18px}#cloud i{position:absolute;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#8f84a3;transition:transform .8s ease,background .4s}#cloud i.hot{background:#ff7f78}#cloud span{position:absolute;bottom:0;font-size:14px;line-height:1.15;font-weight:600;text-align:center;height:52px}
-#chart{display:block;width:100%;height:300px;touch-action:pan-y;overflow:visible}#chart text{font:600 14px Onest,system-ui,sans-serif;fill:var(--ink)}#chart .h{cursor:ns-resize;touch-action:none}
-@media(max-width:820px){.app{grid-template-columns:minmax(0,1fr)}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));border-right:0;border-bottom:1px solid var(--line)}.tabs button{padding:6px 10px;font-size:15px}}
+#products{background:#15111b}
+.bk{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px 60px;align-items:start}
+.bk+.bk{margin-top:clamp(64px,8vw,110px);padding-top:clamp(48px,6vw,80px);border-top:1px solid var(--line)}
+.bk header{grid-column:1/-1}.bk header h3{font-size:clamp(27px,3.3vw,40px);letter-spacing:-.025em;margin-bottom:10px}.bk header p{font-size:18px;color:var(--soft)}
+.tri{list-style:none;margin:0;padding:0}.tri>li{padding:0 0 26px 26px;border-left:3px solid #4a3f58;position:relative}.tri>li:last-child{padding-bottom:0}
+.tri>li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;border-radius:50%;background:var(--grad)}
+.tri h4{margin:0 0 6px;font-size:20px;font-weight:800;letter-spacing:-.01em}.tri p+p,.tri p+ul{margin-top:8px}
+.need{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.need li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:16px;transition:border-color .3s,background .3s}.need li.on{border-color:var(--b);background:#2f1f2c}
+.ph1{justify-self:center;width:min(390px,100%);border:9px solid #2c2638;border-radius:40px;overflow:hidden;background:#16131c;box-shadow:0 30px 70px #000a}.ph1 iframe{display:block;width:100%;height:700px;border:0}
+.cap{font-size:14px;color:var(--soft);margin-top:12px;text-align:center}
+.bets{display:grid;gap:8px;margin-top:12px}.bets div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:16px}.bets b{display:block}.bets span{color:var(--soft)}
+.run{padding:clamp(16px,2.4vw,26px)}.run>p{margin:4px 0 16px;color:var(--soft)}
+.pipe{list-style:none;margin:0 0 18px;padding:0;display:grid;gap:7px}.pipe li{display:flex;justify-content:space-between;gap:12px;background:#262131;border-radius:9px;padding:10px 14px;font-weight:600}.pipe span{font-weight:600;color:var(--soft)}
+.pipe .ok span{color:#7fdcae}.pipe .bad{background:#421d1f;box-shadow:inset 0 0 0 1px #ff7f78}.pipe .bad span{color:#ffaca3}
+.run dl{margin:0 0 16px;display:grid;gap:12px}.run dt{font-weight:800}.run dd{margin:2px 0 0;color:#d3cddb}.run dl[hidden],.run pre[hidden]{display:none}
+.run pre{margin:0 0 16px;background:#0c0a10;border-radius:10px;padding:14px;font:14px/1.6 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}.run pre i{display:block;font-style:normal;color:#ffaca3}.run pre b{display:block;font-weight:400;color:#7fdcae}
+@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="lab"><h2>See how I think</h2><p>A small working app based on the kinds of problems above. It runs on sample data, so go ahead and make a decision.</p>
-<div class="win"><div class="wt"><i></i><i></i><i></i><span>Decision lab</span></div><div class="app">
-<div class="tabs" role="tablist" aria-label="Tools"><button role="tab" id="t0" aria-controls="p0" aria-selected="true">Checkout</button><button role="tab" id="t1" aria-controls="p1" aria-selected="false">Targeting</button><button role="tab" id="t2" aria-controls="p2" aria-selected="false">Complaints</button><button role="tab" id="t3" aria-controls="p3" aria-selected="false">Forecast</button></div>
-<div>
-<div class="pane" role="tabpanel" id="p0" aria-labelledby="t0"><h3>Where are shoppers leaving?</h3><p class="how">Slice by device and payment type, then choose what to ship.</p><div class="row" id="dev"><span class="lab">Device</span></div><div class="row" id="pay"><span class="lab">Pays by</span></div><div id="bars"></div><p style="margin-top:20px"><b>What would you ship?</b></p><div class="row" id="fix"></div><p class="say" id="leaksay" aria-live="polite">Try each device and payment type first.</p><small>Sample data</small></div>
-<div class="pane" role="tabpanel" id="p1" aria-labelledby="t1" hidden><h3>Who should get the offer?</h3><p class="how">You can afford three. Weigh six signals yourself, then compare with a model that asks a better question.</p><div class="row" id="mdl"></div><div id="wts"></div><p id="upl" hidden>An uplift model ranks people by what the offer <b>changes</b>: (chance they buy with it, minus chance they buy anyway) times order value.</p><div id="list"></div><p class="say" id="scoresay" aria-live="polite"></p><small>Sample customers and probabilities. Highlighted rows get the offer.</small></div>
-<div class="pane" role="tabpanel" id="p2" aria-labelledby="t2" hidden><h3>What is behind the complaints?</h3><p class="how">Each dot is a complaint. Regroup them until a pattern appears.</p><div class="row" id="grp"></div><div id="cloud" aria-hidden="true"></div><p class="say" id="noisesay" aria-live="polite"></p><small>72 sample complaints</small></div>
-<div class="pane" role="tabpanel" id="p3" aria-labelledby="t3" hidden><h3>What will the next six months look like?</h3><p class="how">Drag the six dots, then compare your forecast with a baseline and a trained model.</p><svg id="chart" role="group" aria-label="Sales chart with six points you can move"></svg><div class="row" style="margin-top:12px"><button class="go" id="reveal">Show what happened</button><button id="again">Start over</button></div><p class="say" id="foresay" aria-live="polite">Tip: look at what the same months did last year.</p><small>Sample data. Error is total miss divided by total sales (WAPE).</small></div>
-</div></div></div></section>
+<section class="band" id="products"><h2>Product breakdowns</h2><p>Two products, taken apart the same way: the right problem, the right solution, the right people.</p>
+
+<article class="bk"><header><h3>Myntra: sell the whole look, not one item</h3><p>An AI stylist that bundles a complete outfit for an occasion.</p></header>
+<ol class="tri">
+<li><h4>The right problem</h4><p>Shoppers often know the occasion, not the product. Search returns single items, so the work of matching, sizing and timing is left to them.</p>
+<ul class="need" id="need"><li data-s="brief">I know the occasion, not the product</li><li data-s="fit look">Will it fit and look right on me?</li><li data-s="look bag">I can find one item, not the whole look</li><li data-s="look bag">Will it all arrive in time and in budget?</li></ul></li>
+<li><h4>The right solution</h4><p>Describe the event in plain words and get one bundled look. Every piece has size advice for that brand, can be swapped, and is checked against the budget and the event date. The full look goes into the bag in one tap.</p></li>
+<li><h4>The right people</h4><p>Shoppers with an event and a deadline, starting with weddings, office parties and weekend plans.</p><p><b>I would measure</b> orders that are kept, not only placed, along with basket size across categories. <b>Guardrails:</b> fit related returns and abandoned carts.</p></li>
+</ol>
+<div><div class="ph1"><iframe src="stylist.html" title="Occasion Stylist, a clickable prototype" loading="lazy"></iframe></div><p class="cap">Try it. The problem each screen solves lights up in the list. Products and prices are sample data.</p></div>
+</article>
+
+<article class="bk"><header><h3>Microsoft Fabric: from failed run to trusted fix</h3><p>Fabric brings data work into one platform. I would make it quicker to adopt and calmer to operate.</p></header>
+<ol class="tri">
+<li><h4>The right problem</h4><p>When a pipeline fails, the cause can sit in the pipeline, the notebook, the source data, permissions or capacity. Engineers piece the evidence together across several screens.</p><p>Fabric already has run monitoring, Copilot error fixing in preview and a capacity app. The gap is joining them into one path.</p></li>
+<li><h4>The right solution</h4><p>Three bets, in the order I would build them:</p><div class="bets"><div><b>1. Guided onboarding</b><span>Start from a goal such as "a daily sales dashboard". Widest reach, smallest first version.</span></div><div><b>2. One view for failed runs</b><span>Evidence, likely cause, suggested change, your approval, rerun. Highest pain, harder to build.</span></div><div><b>3. Capacity forecasts</b><span>A range and a safer schedule, never an exact promise. High value, but a wrong forecast costs trust.</span></div></div></li>
+<li><h4>The right people</h4><p>New users first, then data engineers who own production pipelines, then capacity admins. If research showed failures hurt more than onboarding, I would swap the first two.</p><p><b>I would measure</b> successful production workloads per active customer, and time to diagnose a failure. <b>Guardrail:</b> wrong diagnoses, and no change to production without approval.</p></li>
+</ol>
+<div><div class="win"><div class="wt"><i></i><i></i><i></i><span>Daily sales pipeline</span></div><div class="run"><h3 id="rt">Run failed at 06:14</h3><p id="rp" aria-live="polite">The sales report will be late unless this is fixed.</p>
+<ul class="pipe" id="pipe"></ul>
+<dl id="ev" hidden><div><dt>Likely cause, high confidence</dt><dd>The source column <b>quantity</b> changed from a number to text.</dd></div><div><dt>Evidence</dt><dd>The schema differs from yesterday's successful run, and the log stops at the step that adds up quantity.</dd></div></dl>
+<pre id="df" hidden><i>- total = quantity * price</i><b>+ qty = try_cast(quantity as int)</b><b>+ total = coalesce(qty, 0) * price</b><b>+ flag rows where qty is null</b></pre>
+<div class="row"><button class="go" id="rn">Investigate</button><button id="rr">Start over</button></div></div></div><p class="cap">A sketch of bet 2 on sample data. Nothing changes until you approve it.</p></div>
+</article>
+<p class="cap" style="margin-top:56px;text-align:left;max-width:none">Both are my own independent concepts. They are not made for or endorsed by Myntra or Microsoft. Fabric features checked in December 2026.</p>
+</section>
 
 <style>
 .jr{margin-top:36px;border-left:3px solid #4a3f58;margin-left:9px}
@@ -181,84 +201,23 @@ footer .mail{display:inline-block;font-size:clamp(18px,3.1vw,36px);font-weight:8
 
 <script>
 {
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,mark=()=>{};
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 /* resume */
 const cv=$('cv'),cvd=$('cvd');document.querySelectorAll('.cvb').forEach(b=>b.onclick=()=>cv.showModal());$('cvx').onclick=()=>cv.close();cv.onclick=e=>{if(e.target==cv)cv.close()};
 $('gd').innerHTML='<i></i>'.repeat(100);
 $('wave').innerHTML=[30,62,95,48,120,80,140,66,104,42,76,28].map((h,i)=>`<i style="height:${h}px;animation-delay:${-i*.17}s"></i>`).join('')+'<b>Voice to<br>sign</b>';
-/* role line */
-if(!calm){const W=['Data engineer turned MBA','Finds the leak in the funnel','Turns models into decisions','Ready for product and analytics'];let w=0,n=W[0].length,d=-1,wait=45;
- setInterval(()=>{if(wait-->0)return;n+=d;$('type').textContent=W[w].slice(0,n)||'\u200b';if(n<=0){w=(w+1)%W.length;d=1}else if(d>0&&n>=W[w].length){d=-1;wait=45}},45)}
 /* tilt and glow */
 if(!calm&&matchMedia('(hover:hover) and (min-width:961px)').matches){$('home').addEventListener('pointermove',e=>{const s=$('stage').style;s.setProperty('--ry',(e.clientX/innerWidth-.75)*16+'deg');s.setProperty('--rx',(.4-e.clientY/innerHeight)*10+'deg')});
  document.querySelectorAll('.c').forEach(c=>c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-b.left+'px');c.style.setProperty('--y',e.clientY-b.top+'px')}))}
-/* tabs */
-const tabs=[...document.querySelectorAll('[role=tab]')],pick=i=>tabs.forEach((t,k)=>{t.setAttribute('aria-selected',k==i);t.tabIndex=k==i?0:-1;$('p'+k).hidden=k!=i});
-tabs.forEach((t,i)=>{t.onclick=()=>pick(i);t.onkeydown=e=>{const d={ArrowDown:1,ArrowRight:1,ArrowUp:-1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();const n=(i+d+4)%4;pick(n);tabs[n].focus()}}});pick(0);
-const chips=(id,opts,f,first=0)=>{const box=$(id);opts.forEach((o,i)=>{const b=document.createElement('button');b.textContent=o;b.setAttribute('aria-pressed',i==first);b.onclick=()=>{box.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x==b));f(i)};box.append(b)})};
-const f=n=>n.toLocaleString('en-US');
-
-/* leak */
-const seg={'00':[4000,3700,3450,3240],'01':[2600,2400,2230,980],'10':[900,840,790,745],'11':[1800,1690,1590,1480]},steps=['Opened cart','Added address','Reached payment','Paid'];
-let dv=0,py=0;
-const leak=()=>{const s=[0,0,0,0];for(const k in seg)if((!dv||k[0]==dv-1)&&(!py||k[1]==py-1))seg[k].forEach((v,i)=>s[i]+=v);
- const los=s.map((v,i)=>i?1-v/s[i-1]:0),m=los.indexOf(Math.max(...los));
- $('bars').innerHTML=s.map((v,i)=>`<div class="bar${i==m&&los[i]>.1?' bad':''}"><div><b>${steps[i]}</b><span class="loss">${f(v)}${i?`, lost ${Math.round(los[i]*100)}%`:''}</span></div><div class="trk"><i style="width:${v/s[0]*100}%"></i></div></div>`).join('')};
-chips('dev',['All','Phone','Laptop'],i=>{dv=i;leak()});chips('pay',['All','UPI','Card'],i=>{py=i;leak()});leak();
-const won=Math.round(2230*1480/1590-980);
-chips('fix',['A 10% discount','A shorter address form','Card payment on phones'],i=>{mark('leak');$('leaksay').textContent=['A discount brings people to the till, but it cannot help someone whose payment does not go through. Slice again.','That step loses only about 7% of shoppers in every slice. There is a much bigger hole. Slice again.',`You found it. Card payments on phones lose 56% at the last step. Match the laptop rate and you win back about ${f(won)} orders.`][i]},-1);
-
-/* score: sig values 0 to 100, then chance of buying without and with the offer, then order value */
-const cust=[['Asha','Buys weekly, small baskets',[95,95,30,60,90,10],.85,.88,600],['Rohan','Big spender, gone quiet',[20,60,95,80,25,85],.15,.4,6000],['Meera','New and curious',[80,15,30,75,70,40],.25,.45,1200],['Kabir','Steady and high value',[85,80,90,85,75,15],.8,.84,5000],['Divya','Bought once, leaving',[10,5,20,25,10,95],.03,.06,900],['Farhan','Good customer, slipping',[45,65,70,90,50,70],.35,.6,3000]],
-sig=['Recent buys','Buys often','Spend','Category fit','Engagement','Churn risk'],wt=sig.map(()=>5);let up=0;
-const gain=cust.map(c=>Math.round((c[4]-c[3])*c[5])),best=gain.slice().sort((a,b)=>b-a).slice(0,3).reduce((a,b)=>a+b);
-$('wts').innerHTML=sig.map((x,i)=>`<label class="sl" for="w${i}">${x}<input type="range" id="w${i}" min="0" max="10" value="5"><span id="o${i}">5</span></label>`).join('');
-$('list').innerHTML=cust.map((c,i)=>`<div class="cu" id="c${i}"><b>${c[0]}</b><span class="mini">${c[1]}</span><b></b></div>`).join('');
-const score=()=>{const W=wt.reduce((a,b)=>a+b),on=up||W>0;
- const sc=cust.map((c,i)=>[up?gain[i]:W?Math.round(c[2].reduce((a,v,k)=>a+v*wt[k],0)/W):0,i]).sort((a,b)=>b[0]-a[0]||a[1]-b[1]);
- sc.forEach(([v,i],n)=>{const e=$('c'+i);e.style.transform=`translateY(${n*54}px)`;e.classList.toggle('in',on&&n<3);e.lastElementChild.textContent=up?'₹'+f(v):v});
- $('wts').hidden=!!up;$('upl').hidden=!up;
- const t=sc.slice(0,3),g=t.reduce((a,x)=>a+gain[x[1]],0),who=t.map(x=>cust[x[1]][0]).join(', ');
- $('scoresay').textContent=!on?'With nothing weighted, everyone looks the same.':up?`${who} get it, for about ₹${f(g)} in extra sales. Kabir and Asha are great customers, but they would mostly buy anyway.`:`${who} get it, for about ₹${f(g)} in extra sales. `+(g<best?'A high score is not the same as a changed decision. Try the uplift model.':'That matches the best possible choice.')};
-chips('mdl',['Weighted score','Uplift model'],i=>{up=i;score()});
-$('wts').oninput=e=>{const i=+e.target.id[1];wt[i]=+e.target.value;$('o'+i).textContent=wt[i];score()};score();
-
-/* complaints */
-const N=72,cz=i=>{const r=i*29%72;return r<42?0:r<54?1:r<64?2:3},G=[
- {n:['Shoes','Shirts','Bags','Phones','Toys','Books'],f:i=>i%6,s:'By product, every line looks equally guilty. Nothing to act on yet.'},
- {n:['Hyderabad','Shillong','Mumbai','Delhi'],f:i=>Math.floor(i/6)%4,s:'By city, still flat. The problem is not a place.'},
- {n:['No delivery update','Wrong size','Damaged box','App error'],f:cz,s:'There it is. 42 of 72 complaints share one cause: nobody told the customer where the order was.'}];
-$('cloud').innerHTML=Array.from({length:N},()=>'<i></i>').join('');let gi=0;
-const noise=()=>{const c=$('cloud'),w=c.clientWidth,g=G[gi],n=g.n.length,cw=w/n,per=n==6?3:4,st=Math.min(19,(cw-6)/per),at=g.n.map(()=>0);
- c.querySelectorAll('span').forEach(e=>e.remove());
- [...c.querySelectorAll('i')].forEach((e,i)=>{const k=g.f(i),j=at[k]++;e.style.transform=`translate(${k*cw+cw/2-per*st/2+j%per*st+(st-14)/2}px,${256-Math.floor(j/per)*22}px)`;e.className=gi==2&&k==0?'hot':''});
- g.n.forEach((t,k)=>{const s=document.createElement('span');s.textContent=`${t} ${at[k]}`;s.style.cssText=`left:${k*cw+2}px;width:${cw-4}px`;c.append(s)});$('noisesay').textContent=g.s};
-chips('grp',['By product','By city','By cause'],i=>{gi=i;if(i==2)mark('noise');noise()});
-const roC=new ResizeObserver(noise);roC.observe($('cloud'));
-
-/* forecast */
-const nz=[2,-3,4,-1,3,-4,1,3,-2,2,-3,1,4,-2,1,-3,2,-1,3,-4,2,4,-2,1],all=nz.map((v,i)=>Math.round(100+i*1.8+26*Math.sin((i-2)*Math.PI/6)+v)),avg=a=>a.reduce((x,y)=>x+y)/a.length;
-const gr=avg(all.slice(12,18))/avg(all.slice(0,6)),mod=all.slice(6,12).map(v=>v*gr),real=all.slice(18),fit=(()=>{const F=i=>[1,i,Math.sin(i*Math.PI/6),Math.cos(i*Math.PI/6)],A=F(0).map((_,a)=>[...F(0).map((_,b)=>all.slice(0,18).reduce((t,_,i)=>t+F(i)[a]*F(i)[b],0)),all.slice(0,18).reduce((t,y,i)=>t+F(i)[a]*y,0)]);for(let p=0;p<4;p++)for(let q=0;q<4;q++)if(q!=p){const m=A[q][p]/A[p][p];A[q]=A[q].map((v,k)=>v-m*A[p][k])}const w=A.map((x,p)=>x[4]/x[p]);return real.map((_,i)=>F(i+18).reduce((t,v,k)=>t+v*w[k],0))})(),mon=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-let gs=Array(6).fill(all[17]),shown=false,hold=-1;const C=$('chart'),lo=50,hi=190;
-const X=i=>8+i*(C.clientWidth-22)/23,Y=v=>262-(v-lo)/(hi-lo)*245,pl=(a,o)=>a.map((v,i)=>`${X(i+o)},${Y(v)}`).join(' ');
-const chart=()=>{const fo=document.activeElement?.dataset?.g;
- C.innerHTML=`<rect x="${X(17.5)}" y="0" width="${X(23)-X(17.5)+12}" height="270" rx="8" fill="#3a2b3c"/><text x="${X(0)}" y="14">Past sales</text><text x="${X(17.5)+8}" y="18">Your call</text>
- ${[0,6,12,18].map(i=>`<text x="${X(i)}" y="292">${mon[i%12]}</text>`).join('')}
- <polyline points="${pl(all.slice(0,18),0)}" fill="none" stroke="#f5f2f8" stroke-width="4" stroke-linejoin="round"/>
- <polyline points="${pl([all[17],...gs],17)}" fill="none" stroke="#ff7f78" stroke-width="4" stroke-dasharray="2 7" stroke-linecap="round"/>
- ${shown?`<polyline points="${pl([all[17],...real],17)}" fill="none" stroke="#f5f2f8" stroke-width="4"/><polyline points="${pl([all[17],...mod],17)}" fill="none" stroke="#b3abc0" stroke-width="3" stroke-dasharray="8 6"/><polyline points="${pl([all[17],...fit],17)}" fill="none" stroke="#8fb4ff" stroke-width="3"/>`:''}
- ${gs.map((v,i)=>`<g class="h" data-g="${i}" tabindex="0" role="slider" aria-label="Your forecast for ${mon[(18+i)%12]}" aria-valuemin="${lo}" aria-valuemax="${hi}" aria-valuenow="${Math.round(v)}"><rect x="${X(18+i)-(X(1)-X(0))/2}" y="0" width="${X(1)-X(0)}" height="270" fill="transparent"/><circle cx="${X(18+i)}" cy="${Y(v)}" r="7" fill="#ff7f78" stroke="#0c0a10" stroke-width="2"/></g>`).join('')}`;
- if(fo)C.querySelector(`[data-g="${fo}"]`)?.focus({preventScroll:true})};
-const setG=(i,v)=>{gs[i]=Math.max(lo,Math.min(hi,v));chart()};
-const drag=e=>{const b=C.getBoundingClientRect(),i=Math.max(0,Math.min(5,Math.round((e.clientX-b.left-8)/((C.clientWidth-22)/23))-18));setG(i,lo+(262-(e.clientY-b.top))/245*(hi-lo))};
-C.addEventListener('pointerdown',e=>{if(!shown&&e.target.closest('.h')){hold=1;e.preventDefault();C.setPointerCapture(e.pointerId);drag(e)}});
-C.addEventListener('pointermove',e=>{if(hold>0)drag(e)});for(const v of['pointerup','pointercancel'])C.addEventListener(v,()=>hold=-1);
-C.addEventListener('keydown',e=>{const i=e.target.dataset?.g,d={ArrowUp:3,ArrowDown:-3}[e.key];if(i&&d&&!shown){e.preventDefault();setG(+i,gs[i]+d)}});
-const err=a=>a.reduce((t,v,i)=>t+Math.abs(v-real[i]),0)/real.reduce((x,y)=>x+y)*100;
-$('reveal').onclick=()=>{shown=true;chart();const a=err(gs),b=err(mod),c=err(fit);$('foresay').textContent=`Your error was ${a.toFixed(1)}%. The baseline, last year plus growth (grey), was ${b.toFixed(1)}%. A model that learns trend and season (blue) was ${c.toFixed(1)}%. `+(a<Math.min(b,c)?'You beat both.':c<b?'A model earns its place only when it beats a simple baseline.':'Here the simple baseline is good enough.')};
-$('again').onclick=()=>{shown=false;gs=Array(6).fill(all[17]);$('foresay').textContent='Tip: look at what the same months did last year.';chart()};
-const roF=new ResizeObserver(chart);roF.observe(C);
-
+/* product breakdowns */
+addEventListener('message',e=>{const v=e.data&&e.data.stylist;if(typeof v=='string')document.querySelectorAll('#need li').forEach(l=>l.classList.toggle('on',l.dataset.s.split(' ').includes(v)))});
+{const N=['Ingest orders','Clean the data','Build sales tables','Refresh report'],ST=[
+ [['Done','Failed','Waiting','Waiting'],'Run failed at 06:14','The sales report will be late unless this is fixed.','Investigate'],
+ [['Done','Failed','Waiting','Waiting'],'Here is what broke','One view, with the reason and the proof.','Suggest a fix'],
+ [['Done','Failed','Waiting','Waiting'],'Review the change','Bad rows are flagged, not hidden. You decide.','Approve and rerun'],
+ [['Done','Done','Done','Done'],'Report refreshed','The failed step and those after it were rerun and checked.','Finished']];let k=0;
+ const show=()=>{const x=ST[k];$('pipe').innerHTML=N.map((n,i)=>`<li class="${x[0][i]=='Done'?'ok':x[0][i]=='Failed'?'bad':''}">${n}<span>${x[0][i]}</span></li>`).join('');$('rt').textContent=x[1];$('rp').textContent=x[2];$('rn').textContent=x[3];$('rn').disabled=k==3;$('rn').style.opacity=k==3?.5:1;$('ev').hidden=k!=1&&k!=2;$('df').hidden=k!=2};
+ $('rn').onclick=()=>{k=Math.min(3,k+1);show()};$('rr').onclick=()=>{k=0;show()};show()}
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText('kotapatimaitreya930@gmail.com');$('copy').textContent='Copied'}catch{$('copy').textContent='Select the address above'}};
 }
 </script>

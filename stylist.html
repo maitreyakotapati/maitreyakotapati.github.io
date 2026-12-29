@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Occasion Stylist prototype</title>
+<meta name="robots" content="noindex, nofollow">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#16131c;--surface:#16131c;--sunk:#262131;--ink:#f5f2f8;--muted:#b3abc0;--line:#3a3347;--accent:#ff8a6e;--accent-ink:#1d0a10;--plum:#ff8fa8;--plum-soft:#3a2230;--ok:#7fdcae;--ok-soft:#173428;--warn:#f5c07a;--warn-soft:#3a2b14;--bad:#ff9d92;--bad-soft:#421d1f;--display:Onest,system-ui,sans-serif;--body:Onest,system-ui,sans-serif;--r:12px}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;margin:0}html,body{height:100%}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--plum);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:400px 1fr;gap:32px;align-items:start}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}}
+
+/* phone */
+.phone{background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;min-height:720px;display:flex;flex-direction:column;box-shadow:0 18px 50px -24px rgba(20,24,60,.35);min-width:0}
+.bar{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.back{border:0;background:var(--sunk);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:18px}
+.back[disabled]{opacity:.3;cursor:default}
+.brand{font-family:var(--display);font-weight:700;font-size:17px;flex:1}
+.brand span{color:var(--plum)}
+.dots{display:flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--plum)}
+.screen{flex:1;padding:18px 16px 16px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.eyebrow{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lead{font-size:24px;line-height:1.15}
+.sub{color:var(--muted);font-size:14px}
+
+.ask{display:flex;gap:8px}
+.ask input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--sunk);border-radius:12px;padding:12px;font:inherit;color:var(--ink)}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-weight:700;background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--sunk);color:var(--ink);font-weight:600}
+.btn.wide{width:100%}
+.understood{background:var(--plum-soft);border-radius:12px;padding:10px 12px;font-size:13px}
+.understood b{color:var(--plum)}
+
+.field{display:flex;flex-direction:column;gap:7px}
+.field label{font-size:13px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:500}
+.chip.on{border-color:var(--plum);background:var(--plum-soft);color:var(--plum);font-weight:700}
+.spacer{flex:1}
+
+/* look */
+.look-head{display:flex;flex-direction:column;gap:6px}
+.why{font-size:13.5px;color:var(--muted)}
+.status{border-radius:12px;padding:10px 12px;font-size:13px;display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.status.ok{background:var(--ok-soft);color:var(--ok)}
+.status.warn{background:var(--warn-soft);color:var(--warn)}
+.status.bad{background:var(--bad-soft);color:var(--bad)}
+.status .mini{border:1.5px solid currentColor;background:transparent;color:inherit;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:700}
+.meter{display:flex;flex-direction:column;gap:5px;font-size:13px}
+.meter .track{height:7px;background:var(--sunk);border-radius:99px;overflow:hidden}
+.meter .fill{height:100%;background:var(--ok);border-radius:99px}
+.meter .fill.over{background:var(--bad)}
+.meter-row{display:flex;justify-content:space-between;gap:8px;font-variant-numeric:tabular-nums}
+
+.items{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r)}
+.item{display:grid;grid-template-columns:56px 1fr auto;gap:12px;padding:12px;border-top:1px solid var(--line);align-items:start}
+.item:first-child{border-top:0}
+.sw{width:56px;height:56px;border-radius:10px;background:var(--sunk);display:grid;place-items:center}
+.sw svg{width:44px;height:44px}
+.it-main{min-width:0;display:flex;flex-direction:column;gap:3px}
+.slot{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.it-name{font-weight:700;font-size:14px;line-height:1.25}
+.it-meta{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:3px}
+.tag{font-size:11.5px;border-radius:6px;padding:2px 7px;background:var(--sunk);color:var(--ink)}
+.tag.fit{background:var(--plum-soft);color:var(--plum);font-weight:600}
+.tag.late{background:var(--bad-soft);color:var(--bad);font-weight:600}
+.tag.close{background:var(--warn-soft);color:var(--warn);font-weight:600}
+.notes{font-size:12px;color:var(--muted);margin-top:4px;display:flex;flex-direction:column;gap:2px}
+.it-side{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.price{font-weight:700;font-variant-numeric:tabular-nums}
+.swap{border:1.5px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.link{border:0;background:none;padding:0;color:var(--plum);font-size:12px;font-weight:600;text-align:left}
+
+.foot{position:sticky;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px}
+.foot .tot{flex:1;font-variant-numeric:tabular-nums}
+.foot .tot b{font-size:18px;display:block;font-family:var(--display)}
+.foot .tot small{color:var(--muted)}
+
+.rows{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.rows .r{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums}
+.rows .r.total{border-top:1px solid var(--line);padding-top:8px;font-weight:700;font-size:16px}
+.rows .r span:first-child{color:var(--muted)}
+.rows .r.total span:first-child{color:var(--ink)}
+.done-mark{width:64px;height:64px;border-radius:50%;background:var(--ok-soft);color:var(--ok);display:grid;place-items:center;font-size:30px;font-weight:700}
+
+/* panel */
+.panel{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel h1{font-size:30px;line-height:1.1}
+.panel .intro{color:var(--muted);max-width:60ch}
+.probs{display:flex;flex-direction:column;gap:10px}
+.prob{border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:14px 16px;display:grid;grid-template-columns:32px 1fr;gap:12px;transition:border-color .2s, opacity .2s}
+.prob.dim{opacity:.55}
+.prob.on{border-color:var(--plum);box-shadow:inset 3px 0 0 var(--plum)}
+.prob .n{font-family:var(--display);font-weight:700;font-size:20px;color:var(--plum)}
+.prob h3{font-size:15.5px;margin-bottom:4px}
+.prob p{margin:0;font-size:13.5px;color:var(--muted)}
+.prob .m{margin-top:6px;font-size:12.5px}
+.prob .m b{color:var(--ink)}
+.live{font-size:12px;font-weight:700;color:var(--plum);letter-spacing:.06em;text-transform:uppercase}
+.fine{font-size:12px;color:var(--muted);max-width:60ch}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.phone{height:100%;min-height:0;border:0;border-radius:0;box-shadow:none}#app{overflow-y:auto;min-height:0}.screen{flex:1 0 auto}.eyebrow,.slot{text-transform:none;letter-spacing:0;font-size:13px}.btn{background:linear-gradient(100deg,#ff9361,#ff5c93)}.btn.ghost{background:var(--sunk)}.chip,.swap,.btn,.back{min-height:40px}.back{width:40px}.link{min-height:32px}.it-meta,.tag,.notes,.link,.status .mini{font-size:13px}.item{grid-template-columns:48px minmax(0,1fr) auto}.sw{width:48px;height:48px}.phone button:focus-visible,input:focus-visible{outline-color:#9cc0ff}
+</style>
+</head>
+<body>
+  <div class="phone" aria-label="Stylist app prototype">
+    <div class="bar">
+      <button class="back" id="back" aria-label="Back">‹</button>
+      <div class="brand">Occasion <span>Stylist</span></div>
+      <div class="dots" id="dots"></div>
+    </div>
+    <div id="app" style="display:flex;flex-direction:column;flex:1"></div>
+  </div>
+
+<script>
+const SIZES=['XS','S','M','L','XL','XXL'];
+// item: n name, b brand, p price, d delivery days, a size adjustment (null = free size, 's' = shoe), f fit note, fab fabric, col colour note, c colour, t shape
+const LOOKS={
+ 'wedding-W':{title:'Marigold Sangeet',why:'Warm yellow reads festive at evening events and photographs well under warm light. Light chanderi stays cool while you dance.',slots:[
+  ['Outfit',[{n:'Mustard chanderi kurta set',b:'Kora Weave',p:2499,d:2,a:1,f:'Runs small at the chest',fab:'Chanderi silk blend, light with a soft sheen',col:'Slightly deeper yellow than on screen',c:'#D9A021',t:'kurta'},{n:'Rust silk-blend anarkali',b:'Taanbaan',p:3299,d:4,a:0,f:'True to size',fab:'Silk blend, medium weight, flowy',col:'Matches photos closely',c:'#B5532E',t:'dress'}]],
+  ['Dupatta',[{n:'Bandhani dupatta',b:'Rangrez',p:799,d:1,a:null,fab:'Cotton silk, lightweight',col:'Pink and yellow tie-dye',c:'#D2557A',t:'scarf'},{n:'Mirror-work dupatta',b:'Rangrez',p:999,d:3,a:null,fab:'Georgette with mirror borders',col:'Ivory, reads warm in photos',c:'#E2C49A',t:'scarf'}]],
+  ['Footwear',[{n:'Gold embroidered juttis',b:'Mojri Co',p:1199,d:5,a:'s',f:'Narrow toe, size up for wide feet',fab:'Leather sole, padded insole',col:'Antique gold',c:'#C9A24A',t:'shoe'},{n:'Tan kolhapuris',b:'Mojri Co',p:899,d:2,a:'s',f:'True to size',fab:'Vegetable-tanned leather',col:'Tan, darkens with wear',c:'#A8693A',t:'shoe'}]],
+  ['Accessory',[{n:'Gold-tone jhumkas',b:'Kaanphool',p:499,d:2,a:null,fab:'Brass, lightweight',col:'Gold tone',c:'#C9A24A',t:'jewel'},{n:'Oxidised bangle set',b:'Kaanphool',p:449,d:1,a:null,fab:'Oxidised alloy, set of 6',col:'Dark silver',c:'#7D7F8C',t:'jewel'}]]]},
+ 'wedding-M':{title:'Ink Blue Reception',why:'Deep blue looks formal without competing with the couple. A structured bandhgala keeps a sharp line through a long evening.',slots:[
+  ['Outfit',[{n:'Ink blue bandhgala set',b:'Sutr',p:4499,d:3,a:-1,f:'Runs large across the shoulders',fab:'Poly-viscose suiting, structured',col:'Darker than on screen, near navy',c:'#283567',t:'shirt'},{n:'Ivory kurta with Nehru jacket',b:'Sutr',p:2999,d:2,a:0,f:'True to size',fab:'Cotton silk kurta, jacquard jacket',col:'Ivory and gold',c:'#E7DCC4',t:'kurta'}]],
+  ['Footwear',[{n:'Brown leather mojaris',b:'Mojri Co',p:1499,d:6,a:'s',f:'True to size',fab:'Leather, padded insole',col:'Chocolate brown',c:'#5C3A24',t:'shoe'},{n:'Tan suede loafers',b:'Stride Lane',p:1799,d:2,a:'s',f:'Half size large',fab:'Suede upper, rubber sole',col:'Tan',c:'#A8693A',t:'shoe'}]],
+  ['Accessory',[{n:'Silk pocket square',b:'Sutr',p:299,d:1,a:null,fab:'Silk blend',col:'Gold paisley',c:'#C9A24A',t:'scarf'},{n:'Brown strap watch',b:'Tikk',p:1999,d:3,a:null,fab:'Leather strap, steel case',col:'Brown and silver',c:'#6B4A33',t:'watch'}]]]},
+ 'office-W':{title:'Year-end Party',why:'A satin midi is dressy enough for an evening event and still office-appropriate. Block heels keep you comfortable standing.',slots:[
+  ['Outfit',[{n:'Emerald satin midi dress',b:'Linea',p:2199,d:2,a:1,f:'Runs small at the waist',fab:'Satin, medium weight, slight stretch',col:'Deeper green in person',c:'#1E6B52',t:'dress'},{n:'Black wide-leg jumpsuit',b:'Linea',p:2499,d:3,a:0,f:'True to size',fab:'Crepe, fluid drape',col:'True black',c:'#23242B',t:'pants'}]],
+  ['Footwear',[{n:'Nude block heels',b:'Stride Lane',p:1599,d:3,a:'s',f:'True to size',fab:'Faux leather, 2-inch heel',col:'Beige nude',c:'#D2B49A',t:'shoe'},{n:'Black pointed flats',b:'Stride Lane',p:1199,d:2,a:'s',f:'Narrow fit',fab:'Faux leather',col:'Black',c:'#23242B',t:'shoe'}]],
+  ['Accessory',[{n:'Gold hoop earrings',b:'Kaanphool',p:399,d:1,a:null,fab:'Gold-plated brass',col:'Gold tone',c:'#C9A24A',t:'jewel'},{n:'Structured mini bag',b:'Carryall',p:1499,d:4,a:null,fab:'Faux leather, chain strap',col:'Black',c:'#23242B',t:'bag'}]]]},
+ 'office-M':{title:'Year-end Party',why:'Textured shirt and tapered chinos look put-together without a blazer. Clean white sneakers suit a relaxed office crowd.',slots:[
+  ['Shirt',[{n:'Charcoal textured shirt',b:'Ploy',p:1499,d:2,a:0,f:'True to size',fab:'Cotton dobby, breathable',col:'Charcoal grey',c:'#3E4250',t:'shirt'},{n:'Navy knit polo',b:'Ploy',p:1299,d:1,a:0,f:'Slim through the body',fab:'Cotton knit',col:'Navy',c:'#283567',t:'shirt'}]],
+  ['Trousers',[{n:'Beige tapered chinos',b:'Ploy',p:1699,d:2,a:-1,f:'Runs large at the waist',fab:'Cotton twill with stretch',col:'Sand beige',c:'#CDB58E',t:'pants'},{n:'Black slim trousers',b:'Ploy',p:1899,d:3,a:0,f:'True to size',fab:'Poly-viscose',col:'Black',c:'#23242B',t:'pants'}]],
+  ['Footwear',[{n:'White leather sneakers',b:'Stride Lane',p:2499,d:3,a:'s',f:'True to size',fab:'Leather upper, rubber sole',col:'Off-white',c:'#E9E6DF',t:'shoe'},{n:'Brown derby shoes',b:'Stride Lane',p:2799,d:5,a:'s',f:'Half size large',fab:'Leather',col:'Brown',c:'#5C3A24',t:'shoe'}]]]},
+ 'brunch-W':{title:'Sunny Brunch',why:'Linen breathes in daytime heat. A matching co-ord does the coordinating for you; sandals and a tote keep it easy.',slots:[
+  ['Outfit',[{n:'Floral linen co-ord set',b:'Linea',p:1899,d:2,a:0,f:'True to size',fab:'Linen blend, creases lightly',col:'Softer print than on screen',c:'#E59AA6',t:'shirt'},{n:'Striped cotton shirt dress',b:'Linea',p:1599,d:1,a:0,f:'Relaxed fit',fab:'Cotton poplin',col:'Blue and white',c:'#6D8FC9',t:'dress'}]],
+  ['Footwear',[{n:'Woven flat sandals',b:'Mojri Co',p:999,d:2,a:'s',f:'True to size',fab:'Woven leather straps',col:'Tan',c:'#A8693A',t:'shoe'},{n:'White canvas sneakers',b:'Stride Lane',p:1299,d:2,a:'s',f:'True to size',fab:'Canvas',col:'White',c:'#E9E6DF',t:'shoe'}]],
+  ['Accessory',[{n:'Straw tote',b:'Carryall',p:899,d:3,a:null,fab:'Woven straw, cotton lining',col:'Natural',c:'#CDB58E',t:'bag'},{n:'Tortoise sunglasses',b:'Tikk',p:799,d:1,a:null,fab:'Acetate frame, UV400',col:'Brown tortoise',c:'#6B4A33',t:'glasses'}]]]},
+ 'brunch-M':{title:'Sunny Brunch',why:'Light linen in muted colours looks relaxed but intentional. Everything here works in daytime heat.',slots:[
+  ['Shirt',[{n:'Sage linen shirt',b:'Ploy',p:1399,d:1,a:0,f:'True to size',fab:'Linen, creases lightly',col:'Muted sage',c:'#8FA889',t:'shirt'},{n:'White Cuban-collar shirt',b:'Ploy',p:1199,d:2,a:0,f:'Boxy fit',fab:'Cotton',col:'White',c:'#E9E6DF',t:'shirt'}]],
+  ['Bottom',[{n:'Stone drawstring shorts',b:'Ploy',p:999,d:2,a:0,f:'True to size',fab:'Cotton twill',col:'Stone',c:'#CDB58E',t:'shorts'},{n:'Olive linen trousers',b:'Ploy',p:1499,d:3,a:0,f:'Relaxed fit',fab:'Linen blend',col:'Olive',c:'#6A7140',t:'pants'}]],
+  ['Footwear',[{n:'Tan leather sliders',b:'Mojri Co',p:1199,d:2,a:'s',f:'True to size',fab:'Leather',col:'Tan',c:'#A8693A',t:'shoe'},{n:'White canvas sneakers',b:'Stride Lane',p:1299,d:2,a:'s',f:'True to size',fab:'Canvas',col:'White',c:'#E9E6DF',t:'shoe'}]]]}
+};
+const SHAPES={
+ kurta:'<path d="M22 8h16l8 8-4 6-2-2v32H20V20l-2 2-4-6z"/>',
+ dress:'<path d="M24 8h12l2 14 10 30H12l10-30z"/>',
+ shirt:'<path d="M22 10l8 4 8-4 10 8-5 7-3-3v28H20V22l-3 3-5-7z"/>',
+ pants:'<path d="M20 8h20l2 44h-9l-3-28-3 28h-9z"/>',
+ shorts:'<path d="M18 18h24l2 22H32l-2-12-2 12H16z"/>',
+ scarf:'<path d="M14 14q16-8 32 0l-4 36h-6l2-30q-8-4-16 0l2 30h-6z"/>',
+ shoe:'<path d="M8 40v-9q4-6 12-4l10 4q14 2 22 6v6H8z"/>',
+ jewel:'<circle cx="30" cy="12" r="4"/><path d="M23 20h14l4 18q-11 12-22 0z"/>',
+ bag:'<path d="M14 24h32l2 26H12z"/><path d="M22 24q0-12 8-12t8 12" fill="none" stroke-width="3"/>',
+ watch:'<rect x="24" y="6" width="12" height="48" rx="3"/><circle cx="30" cy="30" r="10" stroke="#00000033" stroke-width="2"/>',
+ glasses:'<circle cx="18" cy="32" r="9"/><circle cx="42" cy="32" r="9"/><path d="M27 30h6" stroke-width="3"/>'
+};
+const ORDER=['brief','fit','look','bag','done'];
+
+const S={screen:'brief',occ:'wedding',sub:'Sangeet',days:5,budget:6000,who:'W',size:'M',pref:'Regular',pick:[],open:{},parsed:null,feedback:null};
+const inr=v=>'₹'+v.toLocaleString('en-IN');
+const today=new Date();today.setHours(0,0,0,0);
+const addDays=d=>{const x=new Date(today);x.setDate(x.getDate()+d);return x};
+const fmt=d=>addDays(d).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const look=()=>LOOKS[S.occ+'-'+S.who];
+const items=()=>look().slots.map((s,i)=>s[1][S.pick[i]||0]);
+const total=()=>items().reduce((a,b)=>a+b.p,0);
+const OCC={wedding:'Wedding',office:'Office party',brunch:'Weekend brunch'};
+const WHEN=[[2,'In 2 days'],[5,'In 5 days'],[7,'Next week'],[15,'2+ weeks']];
+const BUDGETS=[[3000,'Under ₹3,000'],[6000,'Under ₹6,000'],[10000,'Under ₹10,000']];
+
+function resetPicks(){S.pick=look().slots.map(()=>0);if(total()>S.budget)fitBudget()}
+function fitBudget(){S.pick=look().slots.map(s=>s[1][0].p<=s[1][1].p?0:1)}
+function fastest(){look().slots.forEach((s,i)=>{const cur=s[1][S.pick[i]];if(cur.d>=S.days){const alt=s[1][1-S.pick[i]];if(alt.d<cur.d)S.pick[i]=1-S.pick[i]}})}
+function timing(it){return it.d<S.days?'ok':it.d===S.days?'close':'late'}
+function sizeFor(it){
+  if(it.a===null)return 'Free size';
+  if(it.a==='s')return 'Your usual shoe size';
+  const i=Math.min(SIZES.length-1,Math.max(0,SIZES.indexOf(S.size)+it.a));
+  return it.a===0?'Size '+SIZES[i]:'Take '+SIZES[i]+' (you usually wear '+S.size+')';
+}
+function svg(it){return '<svg viewBox="0 0 60 60" fill="'+it.c+'" stroke="'+it.c+'" stroke-linejoin="round" aria-hidden="true">'+SHAPES[it.t]+'</svg>'}
+function chips(name,opts,cur){return '<div class="chips" role="group">'+opts.map(([v,l])=>'<button class="chip'+(String(v)===String(cur)?' on':'')+'" data-set="'+name+'" data-v="'+v+'">'+l+'</button>').join('')+'</div>'}
+
+function parse(text){
+  const t=text.toLowerCase();const out=[];
+  if(/wedding|sangeet|haldi|mehendi|reception|shaadi/.test(t)){S.occ='wedding';out.push('wedding')}
+  else if(/office|work|party|corporate/.test(t)){S.occ='office';out.push('office party')}
+  else if(/brunch|lunch|weekend|day out|casual/.test(t)){S.occ='brunch';out.push('brunch')}
+  ['haldi','sangeet','reception'].forEach(s=>{if(t.includes(s)){S.sub=s[0].toUpperCase()+s.slice(1);out.push(S.sub)}});
+  if(/tomorrow|day after/.test(t)){S.days=2;out.push('in 2 days')}
+  else if(/next week/.test(t)){S.days=7;out.push('next week')}
+  else if(/this week|few days|this weekend/.test(t)){S.days=5;out.push('in 5 days')}
+  else if(/month|weeks/.test(t)){S.days=15;out.push('2+ weeks')}
+  const m=t.match(/(?:under|below|within|budget)\s*(?:rs\.?|₹|inr)?\s*([\d,]+)\s*(k)?/);
+  if(m){let v=parseInt(m[1].replace(/,/g,''))*(m[2]?1000:1);S.budget=v<=3000?3000:v<=6000?6000:10000;out.push('budget '+inr(v))}
+  if(/\b(men|man|guy|him|his|husband|brother)\b/.test(t)){S.who='M';out.push('menswear')}
+  else if(/\b(women|woman|her|she|wife|sister)\b/.test(t)){S.who='W';out.push('womenswear')}
+  S.parsed=out.length?out:['nothing specific yet, pick below'];
+}
+
+function vBrief(){
+  return '<div class="screen"><div><div class="eyebrow">Step 1 · Your brief</div><h2 class="lead">What are you dressing for?</h2></div>'+
+  '<form class="ask" id="askf"><input id="ask" aria-label="Describe the occasion" placeholder="e.g. Outfit for my friend\'s sangeet next week under 6k"><button class="btn" type="submit">Go</button></form>'+
+  (S.parsed?'<div class="understood"><b>Understood:</b> '+S.parsed.join(' · ')+'</div>':'<div class="sub">Type it the way you would tell a friend, or pick below.</div>')+
+  '<div class="field"><label>Occasion</label>'+chips('occ',Object.entries(OCC),S.occ)+'</div>'+
+  (S.occ==='wedding'?'<div class="field"><label>Which event?</label>'+chips('sub',[['Haldi','Haldi'],['Sangeet','Sangeet'],['Reception','Reception']],S.sub)+'</div>':'')+
+  '<div class="field"><label>When is it? <span class="sub">('+fmt(S.days)+')</span></label>'+chips('days',WHEN,S.days)+'</div>'+
+  '<div class="field"><label>Budget for the full look</label>'+chips('budget',BUDGETS,S.budget)+'</div>'+
+  '<div class="field"><label>Shopping for</label>'+chips('who',[['W','Womenswear'],['M','Menswear']],S.who)+'</div>'+
+  '<div class="spacer"></div><button class="btn wide" data-go="fit">Next: quick fit check</button></div>';
+}
+function vFit(){
+  return '<div class="screen"><div><div class="eyebrow">Step 2 · One-time fit check</div><h2 class="lead">Help us get your size right</h2><p class="sub">We adjust this for each brand, so you don\'t have to read size charts.</p></div>'+
+  '<div class="field"><label>Size you usually wear</label>'+chips('size',SIZES.map(s=>[s,s]),S.size)+'</div>'+
+  '<div class="field"><label>How do you like clothes to fit?</label>'+chips('pref',[['Slim','Slim'],['Regular','Regular'],['Relaxed','Relaxed']],S.pref)+'</div>'+
+  '<div class="understood">Saved to your profile. You will only see this once.</div>'+
+  '<div class="spacer"></div><button class="btn wide" data-go="look">Show my look</button></div>';
+}
+function vLook(){
+  const L=look(),its=items(),tot=total(),pct=Math.min(100,tot/S.budget*100),over=tot>S.budget;
+  const late=its.filter(i=>timing(i)==='late').length,close=its.filter(i=>timing(i)==='close').length;
+  const arrive=Math.max(...its.map(i=>i.d));
+  let st;
+  if(late)st='<div class="status bad"><span>'+late+' item'+(late>1?'s':'')+' may arrive after your event on '+fmt(S.days)+'.</span><button class="mini" data-act="fast">Swap to faster</button></div>';
+  else if(close)st='<div class="status warn"><span>Cutting it close: '+close+' item arrives on the day of the event.</span><button class="mini" data-act="fast">Swap to faster</button></div>';
+  else st='<div class="status ok"><span>Everything arrives by '+fmt(arrive)+', '+(S.days-arrive)+' day'+(S.days-arrive>1?'s':'')+' before your event.</span></div>';
+  const ev=S.occ==='wedding'?S.sub:OCC[S.occ].toLowerCase();
+  return '<div class="screen"><div class="look-head"><div class="eyebrow">Your look for the '+ev+' · '+fmt(S.days)+'</div><h2 class="lead">'+L.title+'</h2><p class="why"><b>Why this works:</b> '+L.why+'</p></div>'+
+  st+
+  '<div class="meter"><div class="meter-row"><span>'+inr(tot)+' of '+inr(S.budget)+' budget</span>'+(over?'<button class="link" data-act="budget">Fit to budget</button>':'<span style="color:var(--ok)">Within budget</span>')+'</div><div class="track"><div class="fill'+(over?' over':'')+'" style="width:'+pct+'%"></div></div></div>'+
+  '<div class="items">'+its.map((it,i)=>{const tm=timing(it);const k=i+'-'+S.pick[i];return '<div class="item"><div class="sw">'+svg(it)+'</div><div class="it-main"><div class="slot">'+L.slots[i][0]+'</div><div class="it-name">'+it.n+'</div><div class="it-meta">'+it.b+' · arrives '+fmt(it.d)+'</div><div class="tags"><span class="tag fit">'+sizeFor(it)+'</span>'+(tm==='late'?'<span class="tag late">After event</span>':tm==='close'?'<span class="tag close">Event day</span>':'')+'</div>'+
+    (S.open[k]?'<div class="notes"><span><b>Fit:</b> '+(it.f||'Free size')+'</span><span><b>Fabric:</b> '+it.fab+'</span><span><b>Colour:</b> '+it.col+'</span></div><button class="link" data-act="det" data-k="'+k+'">Hide details</button>':'<button class="link" data-act="det" data-k="'+k+'">Fit, fabric and colour</button>')+
+    '</div><div class="it-side"><span class="price">'+inr(it.p)+'</span><button class="swap" data-act="swap" data-i="'+i+'">Swap</button></div></div>'}).join('')+'</div></div>'+
+  '<div class="foot"><div class="tot"><b>'+inr(tot)+'</b><small>'+its.length+' pieces · no extra charges</small></div><button class="btn" data-go="bag">Add full look</button></div>';
+}
+function vBag(){
+  const its=items(),tot=total(),arrive=Math.max(...its.map(i=>i.d));
+  return '<div class="screen"><div><div class="eyebrow">Step 4 · Bag</div><h2 class="lead">Ready to order</h2></div>'+
+  '<div class="rows">'+its.map(it=>'<div class="r"><span>'+it.n+' · '+sizeFor(it).replace(/ \(.*\)/,'')+'</span><span>'+inr(it.p)+'</span></div>').join('')+
+  '<div class="r"><span>Delivery</span><span>Free</span></div><div class="r total"><span>You pay</span><span>'+inr(tot)+'</span></div></div>'+
+  '<div class="understood"><b>No surprises:</b> this is the final price. Last item arrives '+fmt(arrive)+(arrive<S.days?', before your event on '+fmt(S.days)+'.':', on or after your event. Go back to swap.')+'</div>'+
+  '<div class="spacer"></div><button class="btn wide" data-go="done">Place order</button></div>';
+}
+function vDone(){
+  const q=[['sure','Very sure'],['mostly','Mostly sure'],['unsure','Not sure yet']];
+  return '<div class="screen" style="align-items:flex-start"><div class="done-mark" aria-hidden="true">✓</div><h2 class="lead">Order placed</h2><p class="sub">This is a prototype, so nothing was charged or shipped.</p>'+
+  '<div class="field"><label>How sure are you this will fit and suit the occasion?</label>'+chips('feedback',q,S.feedback)+'</div>'+
+  (S.feedback?'<div class="understood">Thanks. In the real product this answer is compared with whether the order is kept, to check the stylist builds real confidence.</div>':'')+
+  '<div class="spacer"></div><button class="btn ghost wide" data-act="restart">Start a new brief</button></div>';
+}
+
+function render(){const ap=document.getElementById('app'),keep=ap.dataset.s===S.screen?ap.scrollTop:0;ap.dataset.s=S.screen;
+  const v={brief:vBrief,fit:vFit,look:vLook,bag:vBag,done:vDone}[S.screen]();
+  document.getElementById('app').innerHTML=v;
+  const idx=ORDER.indexOf(S.screen);
+  document.getElementById('dots').innerHTML=ORDER.map((_,i)=>'<i class="'+(i<=idx?'on':'')+'"></i>').join('');
+  document.getElementById('back').disabled=idx===0||S.screen==='done';
+  ap.scrollTop=keep;parent!==window&&parent.postMessage({stylist:S.screen},'*');
+  const f=document.getElementById('askf');
+  if(f)f.addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('ask').value.trim();if(v){parse(v);resetPicks();render()}});
+}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.id==='back'){const i=ORDER.indexOf(S.screen);if(i>0){S.screen=ORDER[i-1];render()}return}
+  if(b.dataset.set){const k=b.dataset.set;let v=b.dataset.v;if(['days','budget'].includes(k))v=+v;S[k]=v;if(['occ','who','budget'].includes(k))resetPicks();render();return}
+  if(b.dataset.go){if(b.dataset.go==='look'&&!S.pick.length)resetPicks();S.screen=b.dataset.go;render();return}
+  const a=b.dataset.act;
+  if(a==='swap'){const i=+b.dataset.i;S.pick[i]=1-(S.pick[i]||0);render()}
+  else if(a==='det'){S.open[b.dataset.k]=!S.open[b.dataset.k];render()}
+  else if(a==='fast'){fastest();render()}
+  else if(a==='budget'){fitBudget();render()}
+  else if(a==='restart'){Object.assign(S,{screen:'brief',parsed:null,feedback:null,open:{}});resetPicks();render()}
+});
+resetPicks();render();
+</script>
+</body>
+</html>
