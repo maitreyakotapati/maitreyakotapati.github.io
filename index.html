@@ -115,19 +115,21 @@ button[aria-pressed=true],.go{background:var(--grad);color:#1d0a10;border-color:
 
 <article class="bk"><header><h3>Myntra: sell the whole look, not one item</h3><p>An AI stylist that bundles a complete outfit for an occasion.</p></header>
 <ol class="tri">
-<li><h4>The right problem</h4><p>Shoppers often know the occasion, not the product. Search returns single items, so the work of matching, sizing and timing is left to them.</p>
+<li><h4>The right problem</h4><p><b>My hypothesis:</b> shoppers often know the occasion, not the product. Search returns single items, so the work of matching, sizing and timing is left to them.</p>
 <ul class="need" id="need"><li data-s="brief">I know the occasion, not the product</li><li data-s="fit look">Will it fit and look right on me?</li><li data-s="look bag">I can find one item, not the whole look</li><li data-s="look bag">Will it all arrive in time and in budget?</li></ul></li>
 <li><h4>The right solution</h4><p>Describe the event in plain words and get one bundled look. Every piece has size advice for that brand, can be swapped, and is checked against the budget and the event date. The full look goes into the bag in one tap.</p></li>
 <li><h4>The right people</h4><p>Shoppers with an event and a deadline, starting with weddings, office parties and weekend plans.</p><p><b>I would measure</b> orders that are kept, not only placed, along with basket size across categories. <b>Guardrails:</b> fit related returns and abandoned carts.</p></li>
+<li><h4>How I would test it</h4><p>First, talk to 10 recent wedding or party shoppers. Then show bundled looks to a small group and compare kept orders with normal search. If people buy single pieces and skip the bundle, I would rethink the idea.</p></li>
 </ol>
 <div><div class="ph1"><iframe src="stylist.html" title="Occasion Stylist, a clickable prototype" loading="lazy"></iframe></div><p class="cap">Try it. The problem each screen solves lights up in the list. Products and prices are sample data.</p></div>
 </article>
 
 <article class="bk"><header><h3>Microsoft Fabric: from failed run to trusted fix</h3><p>Fabric brings data work into one platform. I would make it quicker to adopt and calmer to operate.</p></header>
 <ol class="tri">
-<li><h4>The right problem</h4><p>When a pipeline fails, the cause can sit in the pipeline, the notebook, the source data, permissions or capacity. Engineers piece the evidence together across several screens.</p><p>Fabric already has run monitoring, Copilot error fixing in preview and a capacity app. The gap is joining them into one path.</p></li>
+<li><h4>The right problem</h4><p><b>My hypothesis:</b> failed runs take too long to diagnose. The cause can sit in the pipeline, the notebook, the source data, permissions or capacity, so engineers piece the evidence together across several screens.</p><p>Fabric already has run monitoring, Copilot error fixing in preview and a capacity app. The gap is joining them into one path.</p></li>
 <li><h4>The right solution</h4><p>Three bets, in the order I would build them:</p><div class="bets"><div><b>1. Guided onboarding</b><span>Start from a goal such as "a daily sales dashboard". Widest reach, smallest first version.</span></div><div><b>2. One view for failed runs</b><span>Evidence, likely cause, suggested change, your approval, rerun. Highest pain, harder to build.</span></div><div><b>3. Capacity forecasts</b><span>A range and a safer schedule, never an exact promise. High value, but a wrong forecast costs trust.</span></div></div></li>
 <li><h4>The right people</h4><p>New users first, then data engineers who own production pipelines, then capacity admins. If research showed failures hurt more than onboarding, I would swap the first two.</p><p><b>I would measure</b> successful production workloads per active customer, and time to diagnose a failure. <b>Guardrail:</b> wrong diagnoses, and no change to production without approval.</p></li>
+<li><h4>How I would test it</h4><p>First, ask data engineers to walk me through their last failed run and time each step. Then pilot the single view on a few common failures, such as a changed column, and compare diagnosis time with today.</p></li>
 </ol>
 <div><div class="win"><div class="wt"><i></i><i></i><i></i><span>Daily sales pipeline</span></div><div class="run"><h3 id="rt">Run failed at 06:14</h3><p id="rp" aria-live="polite">The sales report will be late unless this is fixed.</p>
 <ul class="pipe" id="pipe"></ul>
