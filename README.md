@@ -1,1 +1,3 @@
-# maitreya1608.github.io
+# Maitreya Kotapati
+
+Personal portfolio: https://maitreyakotapati.github.io
